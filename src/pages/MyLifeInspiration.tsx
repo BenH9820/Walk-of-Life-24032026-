@@ -1,0 +1,136 @@
+import { useLanguage } from '@/contexts/LanguageContext';
+import { Heart, Sparkles } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import logo from '@/assets/logo-moments.jpg';
+import joelHochbergImg from '@/assets/joel-hochberg.png';
+import robertGoldishImg from '@/assets/robert-goldish.jpg';
+import joeRobbinsImg from '@/assets/joe-robbins.png';
+import { supabase } from '@/integrations/supabase/client';
+import { useEffect, useState } from 'react';
+
+interface InspirationStory {
+  id: string;
+  title: string;
+  description: string;
+  media_url: string | null;
+  media_type: string | null;
+}
+
+export default function MyLifeInspiration() {
+  const { t, language } = useLanguage();
+  const [stories, setStories] = useState<InspirationStory[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchStories();
+  }, []);
+
+  const fetchStories = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('memory_stories')
+        .select('*')
+        .eq('category', 'life-inspiration')
+        .order('display_order', { ascending: true });
+
+      if (error) throw error;
+      
+      // Map local images to stories
+      const imageMap: Record<string, string> = {
+        'joel-hochberg': joelHochbergImg,
+        'robert-goldish': robertGoldishImg,
+        'joe-robbins': joeRobbinsImg,
+      };
+      
+      const storiesWithImages = (data || []).map(story => ({
+        ...story,
+        media_url: imageMap[story.title.toLowerCase().replace(/[^a-z-]/g, '-').replace(/--+/g, '-')] || story.media_url
+      }));
+      
+      setStories(storiesWithImages);
+    } catch (error) {
+      console.error('Error fetching stories:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-background to-secondary/10">
+      <div className="container mx-auto px-3 sm:px-4 py-6 sm:py-8 md:py-16">
+        {/* Hero Section */}
+        <div className="text-center mb-8 sm:mb-12 md:mb-16">
+          <div className="flex justify-center mb-4 sm:mb-6">
+            <img 
+              src={logo} 
+              alt="משעול החיים" 
+              className="h-20 sm:h-24 md:h-32 w-auto object-contain"
+              loading="eager"
+            />
+          </div>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 text-primary px-2">
+            {language === 'he' ? 'ההשראה מסיפור החיים שלי' : language === 'en' ? 'The Inspiration from My Life Story' : 'ההשראה מסיפור החיים שלי'}
+          </h1>
+          <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto px-4">
+            {language === 'he' ? 'אנשים מיוחדים שהשפיעו על חיי והשאירו חותם עמוק' : language === 'en' ? 'Special people who influenced my life and left a deep mark' : 'אנשים מיוחדים שהשפיעו על חיי והשאירו חותם עמוק'}
+          </p>
+        </div>
+
+        {/* Stories Section */}
+        {loading ? (
+          <div className="text-center py-8 sm:py-12">
+            <div className="text-lg sm:text-xl text-muted-foreground">טוען...</div>
+          </div>
+        ) : stories.length === 0 ? (
+          <div className="text-center py-8 sm:py-12">
+            <div className="text-lg sm:text-xl text-muted-foreground">אין סיפורים זמינים כרגע</div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 mb-8 sm:mb-12 md:mb-16" dir={language === 'en' ? 'ltr' : 'rtl'}>
+            {stories.map((story) => (
+              <div key={story.id} className="bg-card rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-all">
+                {story.media_url && (
+                  <div className="aspect-square bg-muted">
+                    <img 
+                      src={story.media_url} 
+                      alt={story.title}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className="p-4 sm:p-6">
+                  <h3 className="text-lg sm:text-xl font-bold mb-3 text-center" dir="ltr">
+                    {story.title}
+                  </h3>
+                  <p className="text-muted-foreground text-sm sm:text-base whitespace-pre-wrap break-words text-left" dir="ltr">
+                    {story.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* CTA Section */}
+        <div className="bg-card rounded-lg shadow-lg p-4 sm:p-6 md:p-8 text-center">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Heart className="h-8 w-8 text-primary" />
+            <Sparkles className="h-8 w-8 text-primary" />
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">
+            {language === 'he' ? 'רוצים לשתף את הסיפור שלכם?' : language === 'en' ? 'Want to share your story?' : 'רוצים לשתף את הסיפור שלכם?'}
+          </h2>
+          <p className="text-muted-foreground text-sm sm:text-base mb-4 sm:mb-6 max-w-2xl mx-auto px-4">
+            {language === 'he' ? 'אנחנו כאן כדי לעזור לכם להנציח את הזיכרונות והסיפורים החשובים בחייכם. צרו איתנו קשר והצוות שלנו יעזור לכם.' : language === 'en' ? 'We are here to help you preserve the important memories and stories in your life. Contact us and our team will help you.' : 'אנחנו כאן כדי לעזור לכם להנציח את הזיכרונות והסיפורים החשובים בחייכם. צרו איתנו קשר והצוות שלנו יעזור לכם.'}
+          </p>
+          <Button asChild size="lg" className="font-bold w-full sm:w-auto min-h-[48px]">
+            <a href="/contact">
+              {language === 'he' ? 'צור קשר עכשיו' : language === 'en' ? 'Contact Us Now' : 'צור קשר עכשיו'}
+            </a>
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
