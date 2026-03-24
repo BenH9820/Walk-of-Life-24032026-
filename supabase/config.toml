@@ -1,0 +1,46 @@
+project_id = "psadeapcstjlyrmdshxw"
+
+[functions.send-volunteer-registration]
+verify_jwt = false
+
+[functions.daniella-chat]
+verify_jwt = false
+
+[functions.log-conversation]
+verify_jwt = false
+
+[functions.send-case-notification]
+verify_jwt = true
+
+[functions.send-contact-email]
+verify_jwt = false
+
+[functions.send-patient-agreement]
+verify_jwt = false
+
+[functions.send-confidentiality-form]
+verify_jwt = false
+
+[functions.send-newsletter-subscription]
+verify_jwt = false
+
+[functions.text-to-speech]
+verify_jwt = false
+
+[functions.voice-to-text]
+verify_jwt = false
+
+[functions.send-power-of-attorney]
+verify_jwt = false
+
+[functions.send-doctor-approval-request]
+verify_jwt = false
+
+[functions.send-doctor-approval-confirmation]
+verify_jwt = false
+
+[functions.shopify-products]
+verify_jwt = true
+
+[functions.update-gift-card-variants]
+verify_jwt = false
