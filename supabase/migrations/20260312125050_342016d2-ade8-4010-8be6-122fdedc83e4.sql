@@ -1,0 +1,1 @@
+ALTER TYPE contact_category ADD VALUE 'insurance_csr';

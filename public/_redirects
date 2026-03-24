@@ -1,0 +1,12 @@
+# Netlify/Vercel SPA routing fallback
+/*    /index.html   200
+
+# Force HTTPS (if not handled by CDN)
+http://:splat https://:splat 301!
+
+# Specific redirects for common patterns
+/admin/*  /index.html  200
+/staff/*  /index.html  200
+/palliative-care/*  /index.html  200
+/events-management/*  /index.html  200
+/store/*  /index.html  200

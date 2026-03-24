@@ -1,0 +1,575 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Walk of Life Foundation Brand Colors */
+    --background: 0 0% 100%; /* White */
+    --foreground: 290 30% 30%; /* Deep purple */
+
+    --card: 0 0% 100%;
+    --card-foreground: 290 30% 30%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 290 30% 30%;
+
+    --primary: 180 100% 42%; /* Turquoise #00D5D5 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 50% 35%; /* Darker Purple */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 20% 96%;
+    --muted-foreground: 290 20% 50%;
+
+    --accent: 48 100% 50%; /* Yellow #FFD700 */
+    --accent-foreground: 290 30% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 90%;
+    --input: 200 20% 90%;
+    --ring: 180 100% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 42%), hsl(290 40% 50%));
+    --gradient-warm: linear-gradient(180deg, hsl(0 0% 100%), hsl(200 20% 96%));
+    --shadow-soft: 0 4px 20px -4px hsl(180 100% 42% / 0.15);
+    --shadow-glow: 0 0 30px hsl(180 100% 42% / 0.2);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Palliative Care Dimension Colors */
+    /* Sage Green - Medical Dimension */
+    --sage-50: 120 30% 97%;
+    --sage-100: 120 25% 92%;
+    --sage-200: 120 20% 82%;
+    --sage-600: 120 20% 45%;
+    --sage-700: 120 25% 35%;
+    --sage-800: 120 25% 28%;
+    --sage-900: 120 30% 20%;
+
+    /* Lavender - Emotional Dimension */
+    --lavender-50: 270 40% 97%;
+    --lavender-100: 270 35% 92%;
+    --lavender-200: 270 30% 82%;
+    --lavender-600: 270 40% 55%;
+    --lavender-700: 270 45% 45%;
+    --lavender-800: 270 45% 35%;
+    --lavender-900: 270 50% 25%;
+
+    /* Soft Gold - Spiritual Dimension */
+    --gold-50: 48 60% 96%;
+    --gold-100: 48 55% 90%;
+    --gold-200: 48 50% 80%;
+    --gold-600: 45 80% 50%;
+    --gold-700: 42 85% 42%;
+    --gold-800: 40 85% 35%;
+    --gold-900: 38 90% 28%;
+
+    /* Blue - Family Dimension */
+    --blue-50: 210 50% 97%;
+    --blue-100: 210 45% 92%;
+    --blue-200: 210 40% 82%;
+    --blue-600: 210 80% 50%;
+    --blue-700: 210 85% 42%;
+    --blue-800: 210 85% 35%;
+    --blue-900: 210 90% 28%;
+
+    /* Purple - Legal Dimension */
+    --purple-50: 280 45% 97%;
+    --purple-100: 280 40% 92%;
+    --purple-200: 280 35% 82%;
+    --purple-600: 280 50% 55%;
+    --purple-700: 280 55% 45%;
+    --purple-800: 280 55% 35%;
+    --purple-900: 280 60% 25%;
+
+    /* Emerald - Community Dimension */
+    --emerald-50: 150 45% 97%;
+    --emerald-100: 150 40% 92%;
+    --emerald-200: 150 35% 82%;
+    --emerald-600: 150 60% 45%;
+    --emerald-700: 150 65% 38%;
+    --emerald-800: 150 65% 30%;
+    --emerald-900: 150 70% 22%;
+
+    /* Indigo - Cognitive Dimension */
+    --indigo-50: 235 50% 97%;
+    --indigo-100: 235 45% 92%;
+    --indigo-200: 235 40% 82%;
+    --indigo-600: 235 70% 55%;
+    --indigo-700: 235 75% 45%;
+    --indigo-800: 235 75% 35%;
+    --indigo-900: 235 80% 25%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 290 30% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 290 30% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 290 30% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 180 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 40% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 290 20% 20%;
+    --muted-foreground: 200 15% 70%;
+
+    --accent: 48 100% 55%;
+    --accent-foreground: 290 30% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 290 20% 20%;
+    --input: 290 20% 20%;
+    --ring: 180 100% 45%;
+    
+    --sidebar-background: 214 35% 10%;
+    --sidebar-foreground: 32 100% 97%;
+    --sidebar-primary: 213 44% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 35% 20%;
+    --sidebar-accent-foreground: 32 100% 97%;
+    --sidebar-border: 214 35% 20%;
+    --sidebar-ring: 213 44% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  /* Mobile touch target optimization - WCAG AAA compliant */
+  button, 
+  a[role="button"], 
+  [role="button"],
+  input[type="submit"],
+  input[type="button"],
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Links and inputs have slightly smaller minimum */
+  a:not([role="button"]), 
+  input:not([type="submit"]):not([type="button"]), 
+  select, 
+  textarea {
+    min-height: 44px;
+  }
+
+  /* Improve mobile tap highlight */
+  * {
+    -webkit-tap-highlight-color: rgba(0, 200, 200, 0.15);
+  }
+
+  /* Better mobile image handling - prevent layout shift */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Responsive container padding */
+  .container {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Inter', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+    /* Responsive base font size using clamp */
+    font-size: clamp(14px, 2.5vw, 16px);
+    line-height: 1.6;
+    /* Prevent text size adjust on orientation change */
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Smooth scrolling on mobile */
+    scroll-behavior: smooth;
+    /* Prevent horizontal scroll - critical for mobile */
+    overflow-x: hidden;
+    /* Prevent selection causing scroll issues on mobile */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Root element overflow control */
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  #root {
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* Safe area support for iPhone notches and bottom bars */
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* iPhone 12-16 specific optimizations */
+  @supports (padding-top: env(safe-area-inset-top)) {
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    .safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+
+  /* Ensure text is readable on all mobile devices */
+  @media (max-width: 390px) {
+    body {
+      font-size: 14px;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+    p { font-size: 0.875rem; }
+  }
+
+  /* Global proportional image styling */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Card images - maintain aspect ratio */
+  .card img,
+  [class*="Card"] img {
+    object-fit: cover;
+    width: 100%;
+  }
+
+  /* Avatar and logo images */
+  .avatar img,
+  [class*="avatar"] img,
+  [class*="logo"] img {
+    object-fit: contain;
+  }
+
+  /* Mobile-specific image sizing */
+  @media (max-width: 640px) {
+    .card img,
+    [class*="Card"] img {
+      max-height: 150px;
+    }
+  }
+
+  /* Tablet image sizing */
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .card img,
+    [class*="Card"] img {
+      max-height: 200px;
+    }
+  }
+
+  [dir="rtl"] {
+    font-family: 'Noto Sans Hebrew', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Responsive typography scale */
+  h1 {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl;
+    line-height: 1.2;
+  }
+
+  h2 {
+    @apply text-xl sm:text-2xl md:text-3xl lg:text-4xl;
+    line-height: 1.25;
+  }
+
+  h3 {
+    @apply text-lg sm:text-xl md:text-2xl;
+    line-height: 1.3;
+  }
+
+  h4 {
+    @apply text-base sm:text-lg md:text-xl;
+    line-height: 1.35;
+  }
+
+  p {
+    @apply text-sm sm:text-base;
+    line-height: 1.6;
+  }
+
+  /* Custom animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out;
+  }
+
+  .animate-blink {
+    animation: blink 3s ease-in-out infinite;
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce-slow {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(10px);
+    }
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* iOS Safe Area Support */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .px-safe {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  /* Bottom navigation safe area */
+  .mb-safe-nav {
+    margin-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Ensure full height on iOS Safari */
+  html, body, #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    min-height: -webkit-fill-available;
+  }
+
+  /* Fix for iOS Safari 100vh issue */
+  @supports (-webkit-touch-callout: none) {
+    .min-h-screen {
+      min-height: -webkit-fill-available;
+    }
+    .h-screen {
+      height: -webkit-fill-available;
+    }
+  }
+
+  /* Modern dvh units for better mobile viewport handling */
+  @supports (min-height: 100dvh) {
+    .min-h-screen {
+      min-height: 100dvh;
+    }
+    .h-screen {
+      height: 100dvh;
+    }
+  }
+}
+
+/* Responsive utility classes */
+@layer utilities {
+  /* Text truncation utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Responsive gaps */
+  .gap-responsive {
+    @apply gap-3 sm:gap-4 md:gap-6 lg:gap-8;
+  }
+
+  /* Responsive padding */
+  .p-responsive {
+    @apply p-3 sm:p-4 md:p-6 lg:p-8;
+  }
+
+  .py-responsive {
+    @apply py-4 sm:py-6 md:py-8 lg:py-12;
+  }
+
+  .px-responsive {
+    @apply px-3 sm:px-4 md:px-6 lg:px-8;
+  }
+
+  /* Card responsive padding */
+  .card-responsive {
+    @apply p-4 sm:p-5 md:p-6;
+  }
+
+  /* Section spacing */
+  .section-spacing {
+    @apply py-8 sm:py-12 md:py-16 lg:py-20;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Smooth scroll container */
+  .scroll-smooth-container {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Touch-friendly spacing for lists */
+  .touch-list > * {
+    @apply py-3 sm:py-2;
+  }
+
+  /* Prevent content overflow */
+  .overflow-wrap-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Responsive grid helpers */
+  .grid-responsive-2 {
+    @apply grid grid-cols-1 sm:grid-cols-2;
+  }
+
+  .grid-responsive-3 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .grid-responsive-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  /* Flex responsive helpers */
+  .flex-col-mobile {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  /* Image lazy load placeholder */
+  .img-placeholder {
+    @apply bg-muted animate-pulse;
+  }
+}
+
+/* Form responsive styles */
+@layer components {
+  .form-input-responsive {
+    @apply w-full text-base sm:text-sm px-3 py-2 sm:py-2.5;
+  }
+
+  .form-label-responsive {
+    @apply text-sm sm:text-base font-medium mb-1.5 sm:mb-2 block;
+  }
+
+  .btn-responsive {
+    @apply px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base;
+  }
+
+  .btn-responsive-lg {
+    @apply px-5 py-3 sm:px-8 sm:py-4 text-base sm:text-lg;
+  }
+
+  /* Card component responsive */
+  .card-responsive {
+    @apply rounded-lg sm:rounded-xl p-4 sm:p-5 md:p-6;
+  }
+
+  /* Hero section responsive */
+  .hero-responsive {
+    @apply min-h-[400px] sm:min-h-[500px] md:min-h-[600px] lg:min-h-[700px];
+  }
+
+  /* Navigation responsive */
+  .nav-link-responsive {
+    @apply text-xs sm:text-sm px-2 sm:px-3 py-1.5 sm:py-2;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@keyframes glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}

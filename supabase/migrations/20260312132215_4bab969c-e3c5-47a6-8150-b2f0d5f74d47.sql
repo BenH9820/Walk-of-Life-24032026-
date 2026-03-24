@@ -1,0 +1,21 @@
+
+ALTER TYPE contact_category ADD VALUE 'ambassador_1';
+ALTER TYPE contact_category ADD VALUE 'ambassador_2';
+ALTER TYPE contact_category ADD VALUE 'board_directors';
+ALTER TYPE contact_category ADD VALUE 'advisory_board';
+ALTER TYPE contact_category ADD VALUE 'association_members';
+ALTER TYPE contact_category ADD VALUE 'volunteers_list';
+ALTER TYPE contact_category ADD VALUE 'donors_local';
+ALTER TYPE contact_category ADD VALUE 'donors_inkind';
+ALTER TYPE contact_category ADD VALUE 'ben_list';
+ALTER TYPE contact_category ADD VALUE 'municipal_coordinators';
+ALTER TYPE contact_category ADD VALUE 'collaborations';
+ALTER TYPE contact_category ADD VALUE 'suppliers';
+ALTER TYPE contact_category ADD VALUE 'miscellaneous';
+ALTER TYPE contact_category ADD VALUE 'donors_international';
+ALTER TYPE contact_category ADD VALUE 'newsletter_subscribers';
+ALTER TYPE contact_category ADD VALUE 'external_relations';
+ALTER TYPE contact_category ADD VALUE 'patient_families';
+ALTER TYPE contact_category ADD VALUE 'patients_contacts';
+ALTER TYPE contact_category ADD VALUE 'wish_requesters';
+ALTER TYPE contact_category ADD VALUE 'family_escorts';

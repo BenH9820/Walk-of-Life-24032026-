@@ -1,0 +1,1 @@
+ALTER TYPE contact_category ADD VALUE IF NOT EXISTS 'delta_lps';
