@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Walk of Life Foundation Brand Colors */
+    --background: 0 0% 100%; /* White */
+    --foreground: 290 30% 30%; /* Deep purple */
+
+    --card: 0 0% 100%;
+    --card-foreground: 290 30% 30%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 290 30% 30%;
+
+    --primary: 180 100% 42%; /* Turquoise #00D5D5 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 50% 35%; /* Darker Purple */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 200 20% 96%;
+    --muted-foreground: 290 20% 50%;
+
+    --accent: 48 100% 50%; /* Yellow #FFD700 */
+    --accent-foreground: 290 30% 30%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 90%;
+    --input: 200 20% 90%;
+    --ring: 180 100% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 42%), hsl(290 40% 50%));
+    --gradient-warm: linear-gradient(180deg, hsl(0 0% 100%), hsl(200 20% 96%));
+    --shadow-soft: 0 4px 20px -4px hsl(180 100% 42% / 0.15);
+    --shadow-glow: 0 0 30px hsl(180 100% 42% / 0.2);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Palliative Care Dimension Colors */
+    /* Sage Green - Medical Dimension */
+    --sage-50: 120 30% 97%;
+    --sage-100: 120 25% 92%;
+    --sage-200: 120 20% 82%;
+    --sage-600: 120 20% 45%;
+    --sage-700: 120 25% 35%;
+    --sage-800: 120 25% 28%;
+    --sage-900: 120 30% 20%;
+
+    /* Lavender - Emotional Dimension */
+    --lavender-50: 270 40% 97%;
+    --lavender-100: 270 35% 92%;
+    --lavender-200: 270 30% 82%;
+    --lavender-600: 270 40% 55%;
+    --lavender-700: 270 45% 45%;
+    --lavender-800: 270 45% 35%;
+    --lavender-900: 270 50% 25%;
+
+    /* Soft Gold - Spiritual Dimension */
+    --gold-50: 48 60% 96%;
+    --gold-100: 48 55% 90%;
+    --gold-200: 48 50% 80%;
+    --gold-600: 45 80% 50%;
+    --gold-700: 42 85% 42%;
+    --gold-800: 40 85% 35%;
+    --gold-900: 38 90% 28%;
+
+    /* Blue - Family Dimension */
+    --blue-50: 210 50% 97%;
+    --blue-100: 210 45% 92%;
+    --blue-200: 210 40% 82%;
+    --blue-600: 210 80% 50%;
+    --blue-700: 210 85% 42%;
+    --blue-800: 210 85% 35%;
+    --blue-900: 210 90% 28%;
+
+    /* Purple - Legal Dimension */
+    --purple-50: 280 45% 97%;
+    --purple-100: 280 40% 92%;
+    --purple-200: 280 35% 82%;
+    --purple-600: 280 50% 55%;
+    --purple-700: 280 55% 45%;
+    --purple-800: 280 55% 35%;
+    --purple-900: 280 60% 25%;
+
+    /* Emerald - Community Dimension */
+    --emerald-50: 150 45% 97%;
+    --emerald-100: 150 40% 92%;
+    --emerald-200: 150 35% 82%;
+    --emerald-600: 150 60% 45%;
+    --emerald-700: 150 65% 38%;
+    --emerald-800: 150 65% 30%;
+    --emerald-900: 150 70% 22%;
+
+    /* Indigo - Cognitive Dimension */
+    --indigo-50: 235 50% 97%;
+    --indigo-100: 235 45% 92%;
+    --indigo-200: 235 40% 82%;
+    --indigo-600: 235 70% 55%;
+    --indigo-700: 235 75% 45%;
+    --indigo-800: 235 75% 35%;
+    --indigo-900: 235 80% 25%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 290 30% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 290 30% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 290 30% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 180 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 290 40% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 290 20% 20%;
+    --muted-foreground: 200 15% 70%;
+
+    --accent: 48 100% 55%;
+    --accent-foreground: 290 30% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 290 20% 20%;
+    --input: 290 20% 20%;
+    --ring: 180 100% 45%;
+    
+    --sidebar-background: 214 35% 10%;
+    --sidebar-foreground: 32 100% 97%;
+    --sidebar-primary: 213 44% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 35% 20%;
+    --sidebar-accent-foreground: 32 100% 97%;
+    --sidebar-border: 214 35% 20%;
+    --sidebar-ring: 213 44% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', 'Inter', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+  }
+
+  [dir="rtl"] {
+    font-family: 'Noto Sans Hebrew', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  /* Custom animations */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes blink {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.3;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.4s ease-out;
+  }
+
+  .animate-blink {
+    animation: blink 3s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-soft);
+  }
+}
